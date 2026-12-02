@@ -1,0 +1,4 @@
+<FilesMatch "\.(?!pdf$)[^.]+$">
+  Require all denied
+</FilesMatch>
+Options -Indexes

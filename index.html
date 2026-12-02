@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Congedul · Distribución de productos congelados</title>
+<meta name="description" content="Congedul distribuye productos congelados para panaderías, puntos calientes, bares, restaurantes, hoteles y colectividades desde el año 2000. Polígono Cobo Calleja, Fuenlabrada (Madrid).">
+<meta name="theme-color" content="#0b1538">
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="apple-touch-icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></symbol>
+  <symbol id="i-oven" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/><rect x="7" y="12" width="10" height="5" rx="1"/></symbol>
+  <symbol id="i-weight" viewBox="0 0 24 24"><path d="M6 8h12l2 12H4z"/><circle cx="12" cy="5" r="2"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M4.9 6.5l14.2 11M4.9 17.5l14.2-11M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></symbol>
+  <symbol id="i-temp" viewBox="0 0 24 24"><path d="M14 14.8V4a2 2 0 1 0-4 0v10.8a4 4 0 1 0 4 0z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+</svg>
+
+<div class="progress" id="progress"></div>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="hide-sm">Polígono Cobo Calleja · Fuenlabrada (Madrid)</span>
+    <span><a href="mailto:administracion@congedul.es" class="hide-sm"><svg class="i"><use href="#i-mail"/></svg>administracion@congedul.es</a> &nbsp; <a href="tel:+34916423211"><svg class="i"><use href="#i-phone"/></svg>91 642 32 11</a></span>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#inicio" class="logo"><img src="img/logo.png" alt="Congedul" width="100" height="62"></a>
+    <ul class="menu" id="menu">
+      <li><a href="#sectores">Sectores</a></li>
+      <li><a href="#promociones">Promociones</a></li>
+      <li><a href="#productos">Productos</a></li>
+      <li><a href="#catalogo">Catálogo 2026</a></li>
+      <li><a href="#nosotros">Conócenos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#contacto" class="btn btn-primary">Hazte cliente</a>
+      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-menu" id="mobile-menu" aria-label="Menú">
+  <ul>
+    <li><a href="#sectores">Sectores<svg class="i"><use href="#i-arrow"/></svg></a></li>
+    <li><a href="#promociones">Promociones<svg class="i"><use href="#i-arrow"/></svg></a></li>
+    <li><a href="#productos">Productos<svg class="i"><use href="#i-arrow"/></svg></a></li>
+    <li><a href="#catalogo">Catálogo 2026<svg class="i"><use href="#i-arrow"/></svg></a></li>
+    <li><a href="#nosotros">Conócenos<svg class="i"><use href="#i-arrow"/></svg></a></li>
+    <li><a href="#contacto">Contacto<svg class="i"><use href="#i-arrow"/></svg></a></li>
+  </ul>
+  <a href="#contacto" class="btn btn-primary">Hazte cliente</a>
+  <div class="mm-foot"><span>Polígono Cobo Calleja · Fuenlabrada</span><a href="tel:+34916423211">91 642 32 11</a></div>
+</nav>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="hero-bg" role="img" aria-label="Panes artesanos sobre una mesa de madera"></div>
+  <div class="wrap">
+    <span class="eyebrow fade" style="animation-delay:.05s">Distribución de congelados desde 2000</span>
+    <h1 id="hero-title">Los mejores productos congelados, <em>a tu alcance</em></h1>
+    <p class="fade" style="animation-delay:.75s">Abastecemos a panaderías, puntos calientes, bares, restaurantes, hoteles y colectividades con producto nacional e internacional y un trato cercano.</p>
+    <div class="hero-actions fade" style="animation-delay:.9s">
+      <a href="#productos" class="btn btn-primary"><svg class="i"><use href="#i-search"/></svg>Ver productos</a>
+      <a href="#catalogo" class="btn btn-ghost"><svg class="i"><use href="#i-down"/></svg>Catálogo 2026</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats-wrap">
+  <div class="wrap">
+    <div class="stats" data-anim="up">
+      <div class="stat"><span class="ico"><svg class="i"><use href="#i-cal"/></svg></span><div><strong>+<span data-count="25">0</span> años</strong><span class="l">distribuyendo congelados</span></div></div>
+      <div class="stat"><span class="ico"><svg class="i"><use href="#i-box"/></svg></span><div><strong><span data-count="0" id="stat-prod">0</span></strong><span class="l">productos en catálogo</span></div></div>
+      <div class="stat"><span class="ico"><svg class="i"><use href="#i-grid"/></svg></span><div><strong><span data-count="0" id="stat-fam">0</span></strong><span class="l">familias de producto</span></div></div>
+      <div class="stat"><span class="ico"><svg class="i"><use href="#i-truck"/></svg></span><div><strong>Flexibles</strong><span class="l">pedidos y entregas</span></div></div>
+    </div>
+  </div>
+</div>
+
+<section class="sec" id="sectores">
+  <div class="wrap">
+    <div class="head-row" data-anim="up">
+      <div>
+        <span class="eyebrow">Pensado para ti</span>
+        <h2>Un surtido para cada negocio</h2>
+        <p class="lead">Elige tu sector y te mostramos directamente los productos que te interesan.</p>
+      </div>
+      <a href="#catalogo" class="btn btn-primary">Ver catálogos</a>
+    </div>
+    <div class="sectors">
+      <button class="sector" data-anim="up" data-sector="panaderia-y-punto-caliente">
+        <img src="img/panaderia.jpg" alt="" loading="lazy">
+        <span class="num">01</span>
+        <h3>Panadería y Punto caliente</h3>
+        <p>Pan, bollería, pastelería, empanadas, pizzas, salados y heladería.</p>
+        <span class="more">Ver productos<svg class="i"><use href="#i-arrow"/></svg></span>
+      </button>
+      <button class="sector" data-anim="up" style="--d:.12s" data-sector="bar-cafeteria-restaurantes">
+        <img src="img/bar.jpg" alt="" loading="lazy">
+        <span class="num">02</span>
+        <h3>Bar, Cafetería y Restaurantes</h3>
+        <p>Desayunos, tapas, entrantes y postres listos para servir.</p>
+        <span class="more">Ver productos<svg class="i"><use href="#i-arrow"/></svg></span>
+      </button>
+      <button class="sector" data-anim="up" style="--d:.24s" data-sector="hotel-catering-y-colectividades">
+        <img src="img/productos/canape-gourmet-variado.jpg" alt="" loading="lazy">
+        <span class="num">03</span>
+        <h3>Hotel, Catering y Colectividades</h3>
+        <p>Formatos y volúmenes pensados para grandes servicios.</p>
+        <span class="more">Ver productos<svg class="i"><use href="#i-arrow"/></svg></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="sec promos-sec" id="promociones">
+  <div class="wrap">
+    <div class="head-row" data-anim="up" style="margin-bottom:30px">
+      <div>
+        <span class="eyebrow">Promociones</span>
+        <h2>Disfruta de nuestras promociones</h2>
+        <p class="lead">Productos destacados con condiciones especiales. Pregúntanos por las ofertas vigentes.</p>
+      </div>
+      <div class="promo-nav"><button class="prev" id="promo-prev" aria-label="Anteriores"><svg class="i"><use href="#i-arrow"/></svg></button><button id="promo-next" aria-label="Siguientes"><svg class="i"><use href="#i-arrow"/></svg></button></div>
+    </div>
+    <div class="promos" id="promos" data-anim="up"></div>
+    <div class="promo-cta" data-anim="up">
+      <div><strong>¿Quieres recibir nuestras promociones?</strong><p>Déjanos tus datos y te avisamos de cada oferta.</p></div>
+      <a href="#contacto" class="btn btn-primary" id="promo-sub">Quiero recibir ofertas</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec steps-sec" id="como">
+  <div class="wrap">
+    <div style="text-align:center" data-anim="up">
+      <span class="eyebrow">Así trabajamos</span>
+      <h2>De nuestro almacén a tu negocio</h2>
+    </div>
+    <div class="steps" id="steps">
+      <div class="steps-line"><i></i></div>
+      <div class="step" data-anim="up"><div class="ico"><svg class="i"><use href="#i-book"/></svg><b>1</b></div><div><h3>Elige</h3><p>Consulta el catálogo y selecciona lo que necesita tu negocio.</p></div></div>
+      <div class="step" data-anim="up" style="--d:.12s"><div class="ico"><svg class="i"><use href="#i-phone"/></svg><b>2</b></div><div><h3>Pide</h3><p>Llámanos o escríbenos. Te asesoramos sin compromiso.</p></div></div>
+      <div class="step" data-anim="up" style="--d:.24s"><div class="ico"><svg class="i"><use href="#i-truck"/></svg><b>3</b></div><div><h3>Recibe</h3><p>Te lo entregamos congelado, con entregas flexibles.</p></div></div>
+      <div class="step" data-anim="up" style="--d:.36s"><div class="ico"><svg class="i"><use href="#i-oven"/></svg><b>4</b></div><div><h3>Hornea y sirve</h3><p>Sigue la ficha de cada producto: descongelado, tiempo y temperatura.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="gallery" aria-hidden="true"><div class="g-row" id="g1"></div><div class="g-row rev" id="g2"></div></div>
+
+<section class="sec" id="productos">
+  <div class="wrap">
+    <div data-anim="up">
+      <span class="eyebrow">Nuestros productos</span>
+      <h2>Catálogo de productos</h2>
+      <p class="lead">Elige una familia, filtra por sector o busca un producto. Pulsa cualquier producto para ver su ficha completa.</p>
+    </div>
+    <div class="families" id="families"></div>
+
+    <div class="tools" id="tools">
+      <div class="tools-row">
+        <div class="chips" id="sector-chips" role="group" aria-label="Sector">
+          <button class="chip active" data-s="">Todos los sectores</button>
+          <button class="chip" data-s="panaderia-y-punto-caliente">Panadería y Punto caliente</button>
+          <button class="chip" data-s="bar-cafeteria-restaurantes">Bar, Cafetería y Restaurantes</button>
+          <button class="chip" data-s="hotel-catering-y-colectividades">Hotel, Catering y Colectividades</button>
+        </div>
+        <label class="search"><span class="sr">Buscar producto</span><svg class="i"><use href="#i-search"/></svg><input id="search" type="search" placeholder="Buscar producto…" autocomplete="off"></label>
+      </div>
+      <div class="chips" id="tag-chips" role="group" aria-label="Familia"></div>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+
+    <div class="products" id="products"></div>
+    <div class="more-wrap"><button class="btn btn-primary" id="more" hidden>Ver más productos</button></div>
+    <noscript><p>Activa JavaScript para ver el catálogo.</p></noscript>
+  </div>
+</section>
+
+<section class="sec" id="catalogo" style="padding-top:0">
+  <div class="wrap">
+    <div class="catalog-box" data-anim="zoom">
+      <div>
+        <span class="eyebrow">Catálogo 2026</span>
+        <h2>Echa un vistazo a nuestro catálogo</h2>
+        <p>Todo nuestro surtido, organizado por sector, con formatos y presentaciones. Descárgalo y haz tu pedido con nosotros.</p>
+      </div>
+      <div class="catalog-links">
+        <a href="#catalogo" data-cat="general" data-titulo="Catálogo general 2026" data-anim="right">Catálogo general 2026<span class="arr"><svg class="i"><use href="#i-down"/></svg></span></a>
+        <a href="#catalogo" data-cat="panaderia-y-punto-caliente" data-titulo="Panadería y Punto caliente" data-anim="right" style="--d:.08s">Panadería y Punto caliente<span class="arr"><svg class="i"><use href="#i-down"/></svg></span></a>
+        <a href="#catalogo" data-cat="bar-cafeteria-restaurantes" data-titulo="Bar, Cafetería y Restaurantes" data-anim="right" style="--d:.16s">Bar, Cafetería y Restaurantes<span class="arr"><svg class="i"><use href="#i-down"/></svg></span></a>
+        <a href="#catalogo" data-cat="hotel-catering-y-colectividades" data-titulo="Hotel, Catering y Colectividades" data-anim="right" style="--d:.24s">Hotel, Catering y Colectividades<span class="arr"><svg class="i"><use href="#i-down"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec about" id="nosotros">
+  <div class="wrap about-grid">
+    <div class="about-text" data-anim="left">
+      <span class="eyebrow">Conócenos</span>
+      <h2>Especialistas en congelados, cerca de tu negocio</h2>
+      <p><strong>Congedul</strong> es una empresa moderna fundada en el año 2000 y perteneciente al <strong>grupo Juferal Distribuciones</strong>, especializada en la distribución de productos congelados de alimentación, con foco en panaderías, pastelerías y heladerías.</p>
+      <p>Nuestro equipo es el mismo desde los inicios: profesionales con experiencia que te atienden y aconsejan, con la flexibilidad en pedidos y entregas que hace que trabajar juntos sea fácil.</p>
+      <p>Con constancia, esfuerzo y compromiso queremos facilitar el día a día de tu negocio para seguir creciendo juntos.</p>
+    </div>
+    <div class="features">
+      <div class="feature" data-anim="up"><div class="ico"><svg class="i"><use href="#i-globe"/></svg></div><h3>Amplia cartera</h3><p>Proveedores nacionales e internacionales para ofrecerte lo mejor.</p></div>
+      <div class="feature" data-anim="up" style="--d:.1s"><div class="ico"><svg class="i"><use href="#i-team"/></svg></div><h3>Equipo de siempre</h3><p>El mismo personal desde 2000, que conoce tu negocio y te asesora.</p></div>
+      <div class="feature" data-anim="up" style="--d:.2s"><div class="ico"><svg class="i"><use href="#i-truck"/></svg></div><h3>Pedidos flexibles</h3><p>Toma de pedidos y entregas adaptadas a tu ritmo de trabajo.</p></div>
+      <div class="feature" data-anim="up" style="--d:.3s"><div class="ico"><svg class="i"><use href="#i-trend"/></svg></div><h3>Siempre al día</h3><p>Red comercial atenta a las tendencias y a los gustos del consumidor.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contacto">
+  <div class="wrap contact-grid">
+    <div data-anim="left">
+      <span class="eyebrow">Contacto</span>
+      <h2>¿Hablamos de tu negocio?</h2>
+      <p class="lead">Cuéntanos qué necesitas y un comercial te contactará para asesorarte y preparar tu primer pedido.</p>
+      <div class="info">
+        <div class="info-item"><div class="ico"><svg class="i"><use href="#i-pin"/></svg></div><div><small>Dirección</small>Polígono Cobo Calleja, Fuenlabrada (Madrid).<br>Entrada desde la Autovía A-42 Madrid-Toledo.</div></div>
+        <div class="info-item"><div class="ico"><svg class="i"><use href="#i-phone"/></svg></div><div><small>Teléfono</small><a href="tel:+34916423211">+34 91 642 32 11</a> · Fax +34 91 642 02 07</div></div>
+        <div class="info-item"><div class="ico"><svg class="i"><use href="#i-mail"/></svg></div><div><small>Email</small><a href="mailto:administracion@congedul.es">administracion@congedul.es</a></div></div>
+      </div>
+      <div class="map"><iframe title="Mapa: Polígono Cobo Calleja, Fuenlabrada" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Pol%C3%ADgono+Cobo+Calleja,+Fuenlabrada&output=embed"></iframe></div>
+    </div>
+    <form id="form" data-anim="right" novalidate>
+      <div><label class="l" for="f-nombre">Nombre *</label><input id="f-nombre" name="nombre" required autocomplete="given-name"></div>
+      <div><label class="l" for="f-apellidos">Apellidos</label><input id="f-apellidos" name="apellidos" autocomplete="family-name"></div>
+      <div><label class="l" for="f-email">Email *</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+      <div><label class="l" for="f-tel">Teléfono *</label><input id="f-tel" name="telefono" type="tel" required autocomplete="tel"></div>
+      <div class="full"><label class="l" for="f-sector">Tipo de negocio</label>
+        <select id="f-sector" name="sector"><option>Panadería / Punto caliente</option><option>Bar / Cafetería / Restaurante</option><option>Hotel / Catering / Colectividades</option><option>Otro</option></select>
+      </div>
+      <div class="full"><label class="l" for="f-msg">Comentarios</label><textarea id="f-msg" name="comentarios"></textarea></div>
+      <label class="check full"><input type="checkbox" required id="f-legal" name="legal" value="1"> Acepto el <a href="legal.html" target="_blank" style="color:var(--blue)">aviso legal</a> y la <a href="cookies.html" target="_blank" style="color:var(--blue)">política de cookies</a>.</label>
+      <input type="text" name="web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="form-err full" hidden></p>
+      <div class="full"><button type="submit" class="btn btn-primary" style="width:100%">Enviar solicitud</button></div>
+      <div class="ok"><div class="ico"><svg class="i"><use href="#i-check"/></svg></div><h3>Solicitud enviada</h3><p>Hemos recibido tus datos y te contactaremos pronto.</p></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#inicio" class="logo"><img src="img/logo.png" alt="Congedul" width="100" height="62"></a>
+        <p>Distribución de productos congelados desde 2000. Grupo Juferal Distribuciones.</p>
+      </div>
+      <div>
+        <h4>Catálogos</h4>
+        <ul>
+          <li><a href="#sectores">Panadería y Punto caliente</a></li>
+          <li><a href="#sectores">Bar, Cafetería y Restaurantes</a></li>
+          <li><a href="#sectores">Hotel, Catering y Colectividades</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="#nosotros">Conócenos</a></li>
+          <li><a href="#promociones">Promociones</a></li>
+          <li><a href="#productos">Productos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+          <li><a href="https://www.facebook.com/congedul.congedul" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="legal.html">Aviso legal</a></li>
+          <li><a href="cookies.html">Política de cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Congedul. Todos los derechos reservados.</span>
+      <span>Polígono Cobo Calleja · Fuenlabrada · 91 642 32 11</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-card">
+    <button class="close" data-close aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
+    <div class="modal-img"><img id="m-img" alt=""></div>
+    <div class="modal-body">
+      <div class="tags" id="m-tags"></div>
+      <h3 id="m-title"></h3>
+      <p class="desc" id="m-desc"></p>
+      <div class="specs" id="m-specs"></div>
+      <a href="#contacto" class="btn btn-primary" id="m-ask">Pedir información</a>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="cat-modal" role="dialog" aria-modal="true" aria-labelledby="cat-title">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-card cat-card">
+    <button class="close" data-close aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
+    <form id="cat-form" novalidate>
+      <div class="full"><span class="eyebrow">Descargar catálogo</span><h3 id="cat-title" style="font-size:24px;margin-top:6px"></h3><p style="color:var(--muted);font-size:15px;margin-top:6px">Déjanos tus datos para acceder al catálogo.</p></div>
+      <input type="hidden" name="catalogo">
+      <div class="full"><label class="l" for="c-nombre">Nombre *</label><input id="c-nombre" name="nombre" required autocomplete="name"></div>
+      <div><label class="l" for="c-email">Email *</label><input id="c-email" name="email" type="email" required autocomplete="email"></div>
+      <div><label class="l" for="c-tel">Teléfono *</label><input id="c-tel" name="telefono" type="tel" required autocomplete="tel"></div>
+      <div class="full"><label class="l" for="c-ciudad">Ciudad</label><input id="c-ciudad" name="ciudad" autocomplete="address-level2"></div>
+      <label class="check full"><input type="checkbox" name="legal" value="1" required> Acepto el <a href="legal.html" target="_blank" style="color:var(--blue)">aviso legal</a> y la <a href="cookies.html" target="_blank" style="color:var(--blue)">política de cookies</a>.</label>
+      <input type="text" name="web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="form-err full" hidden></p>
+      <div class="full"><button type="submit" class="btn btn-primary" style="width:100%"><svg class="i"><use href="#i-down"/></svg>Descargar catálogo</button></div>
+      <div class="ok"><div class="ico"><svg class="i"><use href="#i-check"/></svg></div><h3>¡Gracias!</h3><p id="cat-msg"></p><a id="cat-dl" class="btn btn-primary" style="margin-top:16px" target="_blank" rel="noopener" hidden><svg class="i"><use href="#i-down"/></svg>Descargar PDF</a></div>
+    </form>
+  </div>
+</div>
+
+<button class="to-top" id="to-top" aria-label="Volver arriba"><svg class="i"><use href="#i-up"/></svg></button>
+<nav class="mbar" aria-label="Accesos rápidos">
+  <a href="tel:+34916423211"><svg class="i"><use href="#i-phone"/></svg>Llamar</a>
+  <a href="#productos" class="main"><svg class="i"><use href="#i-grid"/></svg>Productos</a>
+  <a href="#contacto"><svg class="i"><use href="#i-mail"/></svg>Contacto</a>
+</nav>
+
+<script src="js/comun.js"></script>
+<script>
+function iniciar(DATA,SERVER){
+const ev=(t,v)=>window.congedulEvento&&window.congedulEvento(t,v);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const ic=id=>`<svg class="i"><use href="#i-${id}"/></svg>`;
+
+(function(){const h=$('#hero-title');let i=0;
+  h.childNodes.forEach(n=>{
+    if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(w=>{if(!w.trim()){f.append(w);return}const s=document.createElement('span');s.className='w';s.style.setProperty('--i',i++);s.textContent=w;f.append(s)});n.replaceWith(f)}
+    else if(n.nodeType===1){n.classList.add('w');n.style.setProperty('--i',i++)}
+  });
+})();
+
+const nav=$('#nav'),prog=$('#progress'),toTop=$('#to-top');
+const links=$$('#menu a'),secs=links.map(a=>$(a.getAttribute('href')));
+const steps=$('#steps'),line=$('.steps-line i');
+let ticking=false;
+function onScroll(){
+  const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  nav.classList.toggle('scrolled',y>40);
+  prog.style.transform=`scaleX(${h>0?y/h:0})`;
+  toTop.classList.toggle('show',y>800);
+  let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=i});
+  links.forEach((a,i)=>a.classList.toggle('on',i===cur));
+  const r=steps.getBoundingClientRect();line.style.transform=`scaleX(${Math.min(1,Math.max(0,(innerHeight*.75-r.top)/(r.height)))})`;
+  ticking=false;
+}
+addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(onScroll);ticking=true}},{passive:true});
+onScroll();
+toTop.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+
+const burger=$('#burger'),mm=$('#mobile-menu');
+function setMenu(o){mm.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);document.body.classList.toggle('lock',o)}
+burger.addEventListener('click',()=>setMenu(!mm.classList.contains('open')));
+mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+$$('[data-anim]').forEach(el=>io.observe(el));
+
+const FAM={panaderia:'Panadería',bolleria:'Bollería',pasteleria:'Pastelería',empanadas:'Empanadas',pizzas:'Pizzas',salados:'Salados',descongelar:'Descongelar',heladeria:'Tartas',palettas:'Heladería',complementos:'Complementos',temporada:'Temporada'};
+const SEC={'panaderia-y-punto-caliente':'Panadería y Punto caliente','bar-cafeteria-restaurantes':'Bar, Cafetería y Restaurantes','hotel-catering-y-colectividades':'Hotel, Catering y Colectividades'};
+const famUsed=Object.keys(FAM).filter(k=>DATA.some(p=>p.tags.includes(k)));
+function empty(v){return !v||/^(0|null|0´)$/i.test(String(v).trim())}
+function uds(v){if(empty(v))return '';return String(v).replace(/\.000$/,'')}
+function peso(v){if(empty(v))return '';v=String(v).trim();if(/^\d+$/.test(v)&&+v>=10)return v+' g';return v.replace(/\s*gr?s?\.?$/i,' g').replace(/kg$/i,' kg').trim()}
+function desc(v){if(empty(v))return '';v=String(v).trim();if(/^s[ií]$/i.test(v))return 'Sí';if(/^no$/i.test(v))return 'No';if(/^\d+$/.test(v))return v+' min';return v}
+function tiempo(v){if(empty(v))return '';v=String(v).trim().replace(/[´']/g,'');if(/^\d+(-\d+)?$/.test(v))return v+' min';return v}
+function temp(v){if(empty(v))return '';v=String(v).trim();const n=parseInt(v,10);if(!/º|°|c/i.test(v)&&(isNaN(n)||n<100||n>400))return '';if(/^\d+º?$/.test(v))return parseInt(v,10)+' ºC';return v.replace(/ºC$/,' ºC')}
+
+$('#stat-prod').dataset.count=DATA.length;
+$('#stat-fam').dataset.count=famUsed.length;
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,end=+el.dataset.count,t0=performance.now(),dur=reduce?1:1400;
+  (function step(t){const k=Math.min(1,(t-t0)/dur);el.textContent=Math.round(end*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)})(t0)}),{threshold:.5});
+$$('[data-count]').forEach(el=>cio.observe(el));
+
+const withImg=DATA.filter(p=>p.img);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const fill=(el,l)=>{const h=l.map(p=>`<img src="${esc(p.img)}" alt="" loading="lazy">`).join('');el.innerHTML=h+h};
+const sh=shuffle(withImg);fill($('#g1'),sh.slice(0,14));fill($('#g2'),sh.slice(14,28));
+
+$('#families').innerHTML=famUsed.map((k,i)=>{const items=DATA.filter(p=>p.tags.includes(k)),cover=items.find(p=>p.img);
+  return `<button class="fam" data-anim="up" style="--d:${i*.04}s" data-t="${k}">${cover?`<img src="${esc(cover.img)}" alt="" loading="lazy">`:''}<b>${FAM[k]}</b><small>${items.length} productos</small></button>`}).join('');
+$$('#families [data-anim]').forEach(el=>io.observe(el));
+$('#tag-chips').innerHTML='<button class="chip active" data-t="">Todas las familias</button>'+famUsed.map(k=>`<button class="chip" data-t="${k}">${FAM[k]}</button>`).join('');
+
+const PROMOS=SERVER?SERVER.promos:['napolitana-jamon-y-queso-loncha-150gr-40-ud','croissant-choco-negro','pizza-familiar-jamon-y-queso-bbqatun4quesos','tarta-cookie-cream','pizza-redonda-bacon-champinon-y-queso','tartita-mini-queso-cremosa','bolas-kalise','1126','caja-roscon-de-reyes'];
+const promoList=PROMOS.map(s=>DATA.find(p=>p.slug===s)).filter(Boolean);
+const $promos=$('#promos');
+if(!promoList.length){$('#promociones').hidden=true}else{
+  $promos.innerHTML=promoList.map(p=>{
+    const note=/oferta/i.test(p.desc||'')?`<span class="note">${esc(p.desc)}</span>`:'';
+    const li=(id,lab,v)=>v?`<li title="${lab}">${ic(id)}<span class="sr">${lab}: </span>${esc(v)}</li>`:'';
+    const sp=li('weight','Peso',peso(p.peso))+li('box','Unidades por caja',uds(p.unidades))+li('snow','Descongelar',desc(p.descongelar))+li('temp','Temperatura',temp(p.temperatura));
+    return `<article class="promo"><button class="pimg" data-i="${DATA.indexOf(p)}" aria-label="Ver ficha de ${esc(p.nombre)}">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:''}<span class="badge">Promoción</span></button><div class="pbody"><h3>${esc(p.nombre)}</h3>${note}${sp?`<ul class="specs-mini">${sp}</ul>`:''}<a href="#contacto" class="btn btn-primary" data-ask="${esc(p.nombre)}" data-slug="${esc(p.slug)}">Me interesa</a></div></article>`}).join('');
+  $promos.addEventListener('click',e=>{
+    const a=e.target.closest('[data-ask]');if(a){$('#f-msg').value=`Me interesa la promoción: ${a.dataset.ask}`;ev('promo',a.dataset.slug);return}
+    const b=e.target.closest('.pimg');if(b)openModal(DATA[+b.dataset.i]);
+  });
+  const prev=$('#promo-prev'),next=$('#promo-next');
+  const upd=()=>{prev.disabled=$promos.scrollLeft<5;next.disabled=$promos.scrollLeft+$promos.clientWidth>=$promos.scrollWidth-5};
+  const step=()=>($promos.querySelector('.promo')?.offsetWidth||300)+22;
+  prev.addEventListener('click',()=>$promos.scrollBy({left:-step()}));
+  next.addEventListener('click',()=>$promos.scrollBy({left:step()}));
+  $promos.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+  let auto=null,hover=false;
+  const startAuto=()=>{if(reduce||auto)return;auto=setInterval(()=>{if(hover||document.hidden)return;if(next.disabled)$promos.scrollTo({left:0});else $promos.scrollBy({left:step()})},4500)};
+  ['pointerenter','focusin','touchstart'].forEach(ev=>$promos.addEventListener(ev,()=>hover=true,{passive:true}));
+  ['pointerleave','focusout'].forEach(ev=>$promos.addEventListener(ev,()=>hover=false));
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)startAuto();else{clearInterval(auto);auto=null}})).observe($promos);
+}
+$('#promo-sub').addEventListener('click',()=>{$('#f-msg').value='Quiero recibir las promociones de Congedul.'});
+
+$$('.chips').forEach(c=>{const f=()=>c.classList.toggle('end',c.scrollLeft+c.clientWidth>=c.scrollWidth-4);c.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);setTimeout(f,0)});
+
+const PAGE=innerWidth<640?12:20;
+let sector='',tag='',q='',shown=PAGE,list=[];
+const $p=$('#products'),$more=$('#more'),$count=$('#count');
+function card(p,i){
+  const k=(p.tags||[])[0];
+  const li=(id,lab,v)=>v?`<li title="${lab}">${ic(id)}<span class="sr">${lab}: </span>${esc(v)}</li>`:'';
+  const sp=li('weight','Peso',peso(p.peso))+li('box','Unidades por caja',uds(p.unidades))+li('snow','Descongelar',desc(p.descongelar))+li('temp','Temperatura',temp(p.temperatura));
+  return `<button class="product" style="--i:${i}" data-i="${DATA.indexOf(p)}"><div class="pimg">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:''}</div><div class="pbody">${k?`<span class="tag">${FAM[k]}</span>`:''}<h3>${esc(p.nombre)}</h3>${sp?`<ul class="specs-mini">${sp}</ul>`:''}</div></button>`;
+}
+function filter(){const nq=norm(q);list=DATA.filter(p=>(!sector||p.cats.includes(sector))&&(!tag||p.tags.includes(tag))&&(!nq||norm(p.nombre+' '+p.desc).includes(nq)))}
+function render(append){
+  if(!append)filter();
+  const from=append?shown-PAGE:0;
+  const html=list.length?list.slice(from,shown).map((p,i)=>card(p,i)).join(''):'<p class="empty">No hay productos con estos filtros.</p>';
+  if(append)$p.insertAdjacentHTML('beforeend',html);else $p.innerHTML=html;
+  $count.textContent=`${list.length} ${list.length===1?'producto':'productos'}`;
+  $more.hidden=shown>=list.length;
+}
+function setTag(t){tag=t;$$('#tag-chips .chip').forEach(b=>b.classList.toggle('active',b.dataset.t===t));$$('.fam').forEach(b=>b.classList.toggle('active',b.dataset.t===t))}
+function setSector(s){sector=s;$$('#sector-chips .chip').forEach(b=>b.classList.toggle('active',b.dataset.s===s))}
+function goTools(){const el=$('#tools'),hd=nav.offsetHeight;scrollTo({top:el.getBoundingClientRect().top+scrollY-hd-8,behavior:reduce?'auto':'smooth'})}
+$('#sector-chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;setSector(b.dataset.s);shown=PAGE;render()});
+$('#tag-chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;setTag(b.dataset.t);shown=PAGE;render()});
+$('#families').addEventListener('click',e=>{const b=e.target.closest('.fam');if(!b)return;setTag(tag===b.dataset.t?'':b.dataset.t);if(tag)ev('familia',tag);shown=PAGE;render();goTools()});
+$$('[data-sector]').forEach(b=>b.addEventListener('click',()=>{setSector(b.dataset.sector);ev('sector',b.dataset.sector);setTag('');shown=PAGE;render();goTools()}));
+let qt,qs;$('#search').addEventListener('input',e=>{clearTimeout(qt);clearTimeout(qs);qt=setTimeout(()=>{q=e.target.value;shown=PAGE;render()},150);qs=setTimeout(()=>{const t=e.target.value.trim();if(t.length>=3)ev('busqueda',t)},1500)});
+$more.addEventListener('click',()=>{shown+=PAGE;render(true)});
+render();
+
+const modal=$('#modal');let lastFocus;
+function openModal(p){
+  lastFocus=document.activeElement;
+  $('#m-img').src=p.img||'';$('#m-img').alt=p.nombre;
+  $('#m-title').textContent=p.nombre;
+  const d=p.desc&&norm(p.desc)!==norm(p.nombre)?p.desc:'';$('#m-desc').textContent=d;$('#m-desc').hidden=!d;
+  $('#m-tags').innerHTML=p.tags.map(k=>FAM[k]?`<span>${FAM[k]}</span>`:'').join('')+p.cats.map(c=>`<span>${SEC[c]}</span>`).join('');
+  const sp=[['weight','Peso',peso(p.peso)],['box','Unidades por caja',uds(p.unidades)],['snow','Descongelar',desc(p.descongelar)],['clock','Tiempo de horneado',tiempo(p.tiempo)],['temp','Temperatura de horneado',temp(p.temperatura)]].filter(x=>x[2]);
+  $('#m-specs').innerHTML=sp.map(x=>`<div class="spec">${ic(x[0])}<div><small>${x[1]}</small><b>${esc(x[2])}</b></div></div>`).join('');
+  $('#m-specs').hidden=!sp.length;
+  $('#m-ask').onclick=()=>{closeModal();$('#f-msg').value=`Me interesa: ${p.nombre}`};
+  modal.classList.add('open');document.body.classList.add('lock');
+  setTimeout(()=>modal.querySelector('.close').focus(),50);
+  ev('producto',p.slug);
+}
+function closeModal(){modal.classList.remove('open');document.body.classList.remove('lock');if(lastFocus)lastFocus.focus({preventScroll:true})}
+$p.addEventListener('click',e=>{const b=e.target.closest('.product');if(b)openModal(DATA[+b.dataset.i])});
+modal.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeModal()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(modal.classList.contains('open'))closeModal();if(mm.classList.contains('open'))setMenu(false)}});
+
+async function enviar(accion,fd){
+  if(!SERVER)return {ok:true,demo:true};
+  const r=await fetch('api/publico.php?accion='+accion,{method:'POST',body:fd});
+  const j=await r.json().catch(()=>({ok:false,error:'Error del servidor'}));
+  if(!r.ok||!j.ok)throw new Error(j.error||'No se pudo enviar');
+  return j;
+}
+function conEnvio(form,fn){
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();if(!form.checkValidity()){form.reportValidity();return}
+    const btn=form.querySelector('button[type=submit]'),err=form.querySelector('.form-err');
+    btn.disabled=true;const txt=btn.textContent;btn.textContent='Enviando…';if(err)err.hidden=true;
+    try{await fn(new FormData(form))}catch(x){if(err){err.textContent=x.message;err.hidden=false}}
+    btn.disabled=false;btn.textContent=txt;
+  });
+}
+
+const form=$('#form');
+conEnvio(form,async fd=>{await enviar('contacto',fd);form.classList.add('sent')});
+
+const disp=(SERVER&&SERVER.catalogos)||{};
+const cm=$('#cat-modal'),cf=$('#cat-form');
+$$('[data-cat]').forEach(a=>{
+  a.addEventListener('click',e=>{e.preventDefault();cf.reset();cf.classList.remove('sent');cf.catalogo.value=a.dataset.cat;$('#cat-title').textContent=a.dataset.titulo;cm.classList.add('open');document.body.classList.add('lock');setTimeout(()=>cf.nombre.focus(),60)});
+});
+const closeCat=()=>{cm.classList.remove('open');document.body.classList.remove('lock')};
+cm.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeCat()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cm.classList.contains('open'))closeCat()});
+conEnvio(cf,async fd=>{
+  const j=await enviar('catalogo',fd);
+  const dl=$('#cat-dl'),msg=$('#cat-msg');
+  if(j.url){dl.href=j.url;dl.hidden=false;msg.textContent='Ya puedes descargar el catálogo.';window.open(j.url,'_blank','noopener')}
+  else{dl.hidden=true;msg.textContent=j.demo?'Solicitud registrada (modo de prueba sin servidor).':'Te enviaremos el catálogo por email muy pronto.'}
+  cf.classList.add('sent');
+});
+}
+
+(async function(){
+  let srv=null;
+  if(location.protocol.startsWith('http')){
+    try{const r=await fetch('api/publico.php?accion=datos',{cache:'no-store'});const j=await r.json();if(r.ok&&j.ok)srv=j}catch(e){}
+  }
+  if(srv){iniciar(srv.productos,srv);return}
+  const s=document.createElement('script');s.src='productos.js';
+  s.onload=s.onerror=()=>iniciar(window.PRODUCTOS||[],null);
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>

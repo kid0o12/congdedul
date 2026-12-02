@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel · Congedul</title>
+<meta name="theme-color" content="#0b1538">
+<link rel="icon" type="image/png" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20 12 12 20l-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l-5-5 5-5M5 12h11"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0-5 5m5-5 5 5M4 20h16"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v12m0 0-5-5m5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-device" viewBox="0 0 24 24"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M6 18h6"/><rect x="17" y="8" width="5" height="12" rx="1"/></symbol>
+</svg>
+
+<div class="login" id="login" hidden>
+  <div class="login-card">
+    <img src="../img/logo.png" alt="Congedul">
+    <h1 id="login-title">Panel de Congedul</h1>
+    <p id="login-sub">Entra con tu contraseña para gestionar la web.</p>
+    <form id="login-form">
+      <div><label class="l" for="pass">Contraseña</label><input class="input" type="password" id="pass" autocomplete="current-password" required></div>
+      <div id="pass2-wrap" hidden><label class="l" for="pass2">Repite la contraseña</label><input class="input" type="password" id="pass2" autocomplete="new-password"></div>
+      <p class="msg-err" id="login-err" hidden></p>
+      <button class="btn btn-primary" type="submit"><svg class="i"><use href="#i-lock"/></svg><span id="login-btn">Entrar</span></button>
+    </form>
+  </div>
+</div>
+
+<div class="app" id="app" hidden>
+  <aside class="side" id="side">
+    <div class="brand"><img src="../img/logo.png" alt="Congedul"><span>Panel</span></div>
+    <nav>
+      <a class="nav" href="#resumen" data-v="resumen"><svg class="i"><use href="#i-chart"/></svg>Resumen</a>
+      <a class="nav" href="#productos" data-v="productos"><svg class="i"><use href="#i-box"/></svg>Productos</a>
+      <a class="nav" href="#promociones" data-v="promociones"><svg class="i"><use href="#i-tag"/></svg>Promociones</a>
+      <a class="nav" href="#solicitudes" data-v="solicitudes"><svg class="i"><use href="#i-inbox"/></svg>Solicitudes<span class="badge" id="badge" hidden></span></a>
+      <a class="nav" href="#catalogos" data-v="catalogos"><svg class="i"><use href="#i-book"/></svg>Catálogos PDF</a>
+      <a class="nav" href="#ajustes" data-v="ajustes"><svg class="i"><use href="#i-gear"/></svg>Ajustes</a>
+    </nav>
+    <div class="bottom">
+      <a class="nav" href="../index.html" target="_blank"><svg class="i"><use href="#i-ext"/></svg>Ver la web</a>
+      <a class="nav" href="#" id="logout"><svg class="i"><use href="#i-out"/></svg>Cerrar sesión</a>
+    </div>
+  </aside>
+  <div>
+    <div class="mobile-top"><img src="../img/logo.png" alt="Congedul"><button class="icon-btn" id="menu-btn" aria-label="Menú"><svg class="i"><use href="#i-menu"/></svg></button></div>
+    <main class="main" id="main"></main>
+  </div>
+</div>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="bg" data-close></div>
+  <form class="panel" id="pform" novalidate>
+    <header><h2 id="d-title">Nuevo producto</h2><button type="button" class="icon-btn" data-close aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button></header>
+    <div class="body">
+      <div class="fields">
+        <div><label class="l" for="d-nombre">Nombre del producto *</label><input class="input" id="d-nombre" name="nombre" required maxlength="140" placeholder="Ej.: CROISSANT MANTEQUILLA 60 GR. 80 UND."></div>
+        <div><label class="l" for="d-desc">Descripción</label><textarea class="input" id="d-desc" name="desc" maxlength="600" placeholder="Opcional. Ej.: Croissant elaborado con mantequilla, listo para hornear."></textarea></div>
+        <div><span class="l">Sectores donde aparece *</span><div class="checks" id="d-cats"></div></div>
+        <div><span class="l">Familias</span><div class="checks" id="d-tags"></div></div>
+        <div class="row3">
+          <div><label class="l" for="d-peso">Peso</label><input class="input" id="d-peso" name="peso" maxlength="40" placeholder="Ej.: 60 g"></div>
+          <div><label class="l" for="d-uds">Unidades por caja</label><input class="input" id="d-uds" name="unidades" maxlength="40" placeholder="Ej.: 80"></div>
+          <div><label class="l" for="d-desc2">Descongelar</label><input class="input" id="d-desc2" name="descongelar" maxlength="40" placeholder="Sí / No / 30 min"></div>
+        </div>
+        <div class="row">
+          <div><label class="l" for="d-tiempo">Tiempo de horneado</label><input class="input" id="d-tiempo" name="tiempo" maxlength="40" placeholder="Ej.: 15-20 min"></div>
+          <div><label class="l" for="d-temp">Temperatura de horneado</label><input class="input" id="d-temp" name="temperatura" maxlength="40" placeholder="Ej.: 180 ºC"></div>
+        </div>
+        <label style="display:flex;align-items:center;gap:10px;font-weight:600"><span class="switch"><input type="checkbox" id="d-visible" checked><span></span></span>Visible en la web</label>
+      </div>
+      <div>
+        <span class="l">Foto</span>
+        <label class="drop" id="d-drop">
+          <input type="file" id="d-img" accept="image/jpeg,image/png,image/webp,image/gif">
+          <img id="d-imgprev" alt="" hidden>
+          <span class="ph" id="d-ph"><svg class="i"><use href="#i-image"/></svg><b>Arrastra una foto</b>o pulsa para elegir<br><small>JPG, PNG o WEBP · máx. 5 MB</small></span>
+        </label>
+        <p class="preview-lab" style="margin-top:18px">Así se verá en la web</p>
+        <div class="preview" id="d-preview"></div>
+      </div>
+    </div>
+    <footer>
+      <button type="button" class="btn btn-danger" id="d-del" hidden><svg class="i"><use href="#i-trash"/></svg>Eliminar</button>
+      <span></span>
+      <div style="display:flex;gap:10px"><button type="button" class="btn btn-line" data-close>Cancelar</button><button type="submit" class="btn btn-primary" id="d-save"><svg class="i"><use href="#i-check"/></svg>Guardar producto</button></div>
+    </footer>
+  </form>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="admin.js"></script>
+</body>
+</html>
