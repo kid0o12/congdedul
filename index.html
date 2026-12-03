@@ -39,6 +39,10 @@
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
   <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></symbol>
   <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
 </svg>
 
 <div class="progress" id="progress"></div>
@@ -62,6 +66,7 @@
       <li><a href="#contacto">Contacto</a></li>
     </ul>
     <div class="nav-cta">
+      <button class="cart-btn" id="cart-btn" aria-label="Ver mi pedido"><svg class="i"><use href="#i-bag"/></svg><span class="cart-lab">Mi pedido</span><b class="cart-n" id="cart-n" hidden>0</b></button>
       <a href="#contacto" class="btn btn-primary">Hazte cliente</a>
       <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
     </div>
@@ -325,7 +330,12 @@
       <h3 id="m-title"></h3>
       <p class="desc" id="m-desc"></p>
       <div class="specs" id="m-specs"></div>
-      <a href="#contacto" class="btn btn-primary" id="m-ask">Pedir información</a>
+      <div class="m-order">
+        <div class="qty" role="group" aria-label="Número de cajas"><button type="button" data-q="-1" aria-label="Una caja menos"><svg class="i"><use href="#i-minus"/></svg></button><input id="m-qty" type="number" min="1" max="999" value="1" inputmode="numeric" aria-label="Cajas"><button type="button" data-q="1" aria-label="Una caja más"><svg class="i"><use href="#i-plus"/></svg></button></div>
+        <button type="button" class="btn btn-primary" id="m-add"><svg class="i"><use href="#i-bag"/></svg>Añadir al pedido</button>
+      </div>
+      <p class="m-hint" id="m-hint">Cantidad en cajas</p>
+      <a href="#contacto" class="btn btn-line" id="m-ask">Pedir información</a>
     </div>
   </div>
 </div>
@@ -350,11 +360,55 @@
   </div>
 </div>
 
+<div class="cart" id="cart" aria-hidden="true">
+  <div class="cart-bg" data-close></div>
+  <aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <header class="cart-head">
+      <div><h2 id="cart-title">Mi pedido</h2><p id="cart-sum"></p></div>
+      <button class="close" data-close aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
+    </header>
+    <div class="cart-steps" id="cart-steps"><span class="on">1. Productos</span><span>2. Tus datos</span><span>3. Enviado</span></div>
+    <div class="cart-body">
+      <section id="cart-s1">
+        <ul class="cart-list" id="cart-list"></ul>
+        <div class="cart-empty" id="cart-empty"><svg class="i"><use href="#i-bag"/></svg><h3>Tu pedido está vacío</h3><p>Añade productos desde el catálogo con el botón <b>+</b> o desde la ficha de cada producto.</p><a href="#productos" class="btn btn-primary" data-close>Ver productos</a></div>
+      </section>
+      <form id="cart-form" novalidate hidden>
+        <div class="full"><label class="l" for="o-nombre">Persona de contacto *</label><input id="o-nombre" name="nombre" required autocomplete="name"></div>
+        <div class="full"><label class="l" for="o-empresa">Negocio / empresa</label><input id="o-empresa" name="empresa" autocomplete="organization"></div>
+        <div><label class="l" for="o-email">Email *</label><input id="o-email" name="email" type="email" required autocomplete="email"></div>
+        <div><label class="l" for="o-tel">Teléfono *</label><input id="o-tel" name="telefono" type="tel" required autocomplete="tel"></div>
+        <div class="full"><label class="l" for="o-dir">Dirección de entrega</label><input id="o-dir" name="direccion" autocomplete="street-address"></div>
+        <div><label class="l" for="o-ciudad">Ciudad</label><input id="o-ciudad" name="ciudad" autocomplete="address-level2"></div>
+        <div><label class="l" for="o-sector">Tipo de negocio</label><select id="o-sector" name="sector"><option>Panadería / Punto caliente</option><option>Bar / Cafetería / Restaurante</option><option>Hotel / Catering / Colectividades</option><option>Otro</option></select></div>
+        <div class="full"><label class="l" for="o-com">Comentarios</label><textarea id="o-com" name="comentarios" placeholder="Día de entrega preferido, horario…"></textarea></div>
+        <label class="check full"><input type="checkbox" name="legal" value="1" required> Acepto el <a href="legal.html" target="_blank">aviso legal</a> y la <a href="cookies.html" target="_blank">política de cookies</a>.</label>
+        <input type="text" name="web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="form-err full" hidden></p>
+      </form>
+      <section class="cart-done" id="cart-done" hidden>
+        <div class="ico"><svg class="i"><use href="#i-check"/></svg></div>
+        <h3>¡Pedido enviado!</h3>
+        <p class="num" id="cart-num"></p>
+        <p>Hemos recibido tu pedido. Un comercial te llamará para confirmar precios, disponibilidad y día de entrega.</p>
+      </section>
+    </div>
+    <footer class="cart-foot" id="cart-foot">
+      <p class="cart-note">Sin pago online: confirmamos precio y entrega contigo.</p>
+      <div class="cart-actions">
+        <button type="button" class="btn btn-line" id="cart-back" hidden>Volver</button>
+        <button type="button" class="btn btn-primary" id="cart-next">Continuar con mis datos</button>
+      </div>
+    </footer>
+  </aside>
+</div>
+<div class="cart-toast" id="cart-toast" role="status" aria-live="polite"></div>
+
 <button class="to-top" id="to-top" aria-label="Volver arriba"><svg class="i"><use href="#i-up"/></svg></button>
 <nav class="mbar" aria-label="Accesos rápidos">
   <a href="tel:+34916423211"><svg class="i"><use href="#i-phone"/></svg>Llamar</a>
   <a href="#productos" class="main"><svg class="i"><use href="#i-grid"/></svg>Productos</a>
-  <a href="#contacto"><svg class="i"><use href="#i-mail"/></svg>Contacto</a>
+  <a href="#pedido" id="mbar-cart"><span class="mb-ico"><svg class="i"><use href="#i-bag"/></svg><b class="cart-n" hidden>0</b></span>Mi pedido</a>
 </nav>
 
 <script src="js/comun.js"></script>
@@ -410,6 +464,84 @@ function desc(v){if(empty(v))return '';v=String(v).trim();if(/^s[ií]$/i.test(v)
 function tiempo(v){if(empty(v))return '';v=String(v).trim().replace(/[´']/g,'');if(/^\d+(-\d+)?$/.test(v))return v+' min';return v}
 function temp(v){if(empty(v))return '';v=String(v).trim();const n=parseInt(v,10);if(!/º|°|c/i.test(v)&&(isNaN(n)||n<100||n>400))return '';if(/^\d+º?$/.test(v))return parseInt(v,10)+' ºC';return v.replace(/ºC$/,' ºC')}
 
+const CLAVE_P='congedul-pedido';
+const porSlug=Object.fromEntries(DATA.map(p=>[p.slug,p]));
+let pedido=[];
+try{pedido=(JSON.parse(localStorage.getItem(CLAVE_P)||'[]')||[]).filter(x=>x&&porSlug[x.slug]&&x.cantidad>0)}catch(e){pedido=[]}
+function cantidad(s){const x=pedido.find(i=>i.slug===s);return x?x.cantidad:0}
+function guardarPedido(){try{localStorage.setItem(CLAVE_P,JSON.stringify(pedido))}catch(e){}pintarPedido()}
+function fijar(s,c,avisar){
+  if(!porSlug[s])return;
+  c=Math.max(0,Math.min(999,c|0));
+  const x=pedido.find(i=>i.slug===s);
+  if(!c)pedido=pedido.filter(i=>i.slug!==s);else if(x)x.cantidad=c;else pedido.push({slug:s,cantidad:c});
+  guardarPedido();if(avisar&&c)aviso(s,c);
+}
+function agregar(s,c){fijar(s,cantidad(s)+c,true)}
+const totalCajas=()=>pedido.reduce((t,i)=>t+i.cantidad,0);
+function pintarPedido(){
+  const n=pedido.length,cajas=totalCajas();
+  $$('.cart-n').forEach(b=>{b.textContent=cajas>99?'99+':cajas;b.hidden=!cajas});
+  $$('[data-add]').forEach(b=>{const c=cantidad(b.dataset.add);b.classList.toggle('in',!!c);b.innerHTML=c?`<b>${c}</b>`:ic('plus')});
+  $('#cart-sum').textContent=n?`${n} ${n===1?'producto':'productos'} · ${cajas} ${cajas===1?'caja':'cajas'}`:'';
+  if(cart.classList.contains('open')&&paso!==3)mostrarPaso(n?paso:1);
+}
+function pintarLista(){
+  $('#cart-empty').hidden=!!pedido.length;
+  $('#cart-list').innerHTML=pedido.map(i=>{const p=porSlug[i.slug],u=uds(p.unidades);
+    return `<li class="ci" data-s="${esc(i.slug)}">${p.img?`<img src="${esc(p.img)}" alt="">`:'<span class="noimg"></span>'}<div class="ci-info"><b>${esc(p.nombre)}</b><small>${u?u+' uds. por caja':'Cajas'}</small></div><div class="qty sm" role="group" aria-label="Cajas de ${esc(p.nombre)}"><button type="button" data-d="-1" aria-label="Una caja menos">${ic('minus')}</button><input type="number" min="1" max="999" value="${i.cantidad}" inputmode="numeric" aria-label="Cajas"><button type="button" data-d="1" aria-label="Una caja más">${ic('plus')}</button></div><button type="button" class="ci-del" data-del aria-label="Quitar ${esc(p.nombre)}">${ic('trash')}</button></li>`}).join('');
+}
+const cart=$('#cart');let paso=1,tt;
+function mostrarPaso(n){
+  paso=n;
+  $('#cart-s1').hidden=n!==1;$('#cart-form').hidden=n!==2;$('#cart-done').hidden=n!==3;
+  $$('#cart-steps span').forEach((s,i)=>{s.classList.toggle('on',i===n-1);s.classList.toggle('hecho',i<n-1)});
+  $('#cart-back').hidden=n!==2;
+  const nx=$('#cart-next');nx.hidden=n===1&&!pedido.length;
+  nx.textContent=n===1?'Continuar con mis datos':n===2?'Enviar pedido':'Seguir viendo productos';
+  $('.cart-note').hidden=n===3;
+  if(n===1)pintarLista();
+}
+function abrirPedido(){mostrarPaso(paso===3?1:paso);cart.classList.add('open');cart.setAttribute('aria-hidden','false');document.body.classList.add('lock');setTimeout(()=>cart.querySelector('.close').focus(),60)}
+function cerrarPedido(){cart.classList.remove('open');cart.setAttribute('aria-hidden','true');document.body.classList.remove('lock');if(paso===3)paso=1}
+function aviso(s,c){
+  const p=porSlug[s],t=$('#cart-toast');
+  t.innerHTML=`${p.img?`<img src="${esc(p.img)}" alt="">`:''}<div><b>Añadido al pedido</b><span>${esc(p.nombre)}</span><span>${c} ${c===1?'caja':'cajas'} en tu pedido</span></div><button type="button" data-ver>Ver pedido</button>`;
+  t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),4000);
+  $$('.cart-n').forEach(b=>{b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')});
+}
+async function enviarPedido(){
+  const f=$('#cart-form');if(!f.checkValidity()){f.reportValidity();return}
+  const err=f.querySelector('.form-err'),b=$('#cart-next');err.hidden=true;b.disabled=true;b.textContent='Enviando…';
+  const datos=Object.fromEntries(new FormData(f));datos.items=pedido.map(x=>({slug:x.slug,cantidad:x.cantidad}));
+  try{
+    let num='';
+    if(SERVER){
+      const r=await fetch('api/publico.php?accion=pedido',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(datos)});
+      const j=await r.json().catch(()=>({ok:false,error:'Error del servidor'}));
+      if(!r.ok||!j.ok)throw new Error(j.error||'No se pudo enviar el pedido');
+      num=j.numero;
+    }
+    $('#cart-num').textContent=num?`Nº de pedido: ${num}`:'Pedido de prueba: esta versión de la web no tiene servidor';
+    pedido=[];guardarPedido();f.reset();mostrarPaso(3);
+  }catch(x){err.textContent=x.message;err.hidden=false;b.textContent='Enviar pedido'}
+  b.disabled=false;
+}
+$('#cart-next').addEventListener('click',()=>{if(paso===1){mostrarPaso(2);setTimeout(()=>$('#o-nombre').focus(),50)}else if(paso===2)enviarPedido();else cerrarPedido()});
+$('#cart-back').addEventListener('click',()=>mostrarPaso(1));
+$('#cart-btn').addEventListener('click',abrirPedido);
+$('#mbar-cart').addEventListener('click',e=>{e.preventDefault();abrirPedido()});
+cart.addEventListener('click',e=>{if(e.target.closest('[data-close]'))cerrarPedido()});
+$('#cart-list').addEventListener('click',e=>{
+  const li=e.target.closest('.ci');if(!li)return;const s=li.dataset.s;
+  if(e.target.closest('[data-del]')){fijar(s,0);return}
+  const d=e.target.closest('[data-d]');if(d)fijar(s,cantidad(s)+(+d.dataset.d)||0);
+});
+$('#cart-list').addEventListener('change',e=>{const li=e.target.closest('.ci');if(li&&e.target.matches('input'))fijar(li.dataset.s,parseInt(e.target.value,10)||0)});
+$('#cart-toast').addEventListener('click',e=>{if(e.target.closest('[data-ver]')){$('#cart-toast').classList.remove('show');abrirPedido()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cart.classList.contains('open'))cerrarPedido()});
+pintarPedido();
+
 $('#stat-prod').dataset.count=DATA.length;
 $('#stat-fam').dataset.count=famUsed.length;
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,end=+el.dataset.count,t0=performance.now(),dur=reduce?1:1400;
@@ -434,9 +566,9 @@ if(!promoList.length){$('#promociones').hidden=true}else{
     const note=/oferta/i.test(p.desc||'')?`<span class="note">${esc(p.desc)}</span>`:'';
     const li=(id,lab,v)=>v?`<li title="${lab}">${ic(id)}<span class="sr">${lab}: </span>${esc(v)}</li>`:'';
     const sp=li('weight','Peso',peso(p.peso))+li('box','Unidades por caja',uds(p.unidades))+li('snow','Descongelar',desc(p.descongelar))+li('temp','Temperatura',temp(p.temperatura));
-    return `<article class="promo"><button class="pimg" data-i="${DATA.indexOf(p)}" aria-label="Ver ficha de ${esc(p.nombre)}">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:''}<span class="badge">Promoción</span></button><div class="pbody"><h3>${esc(p.nombre)}</h3>${note}${sp?`<ul class="specs-mini">${sp}</ul>`:''}<a href="#contacto" class="btn btn-primary" data-ask="${esc(p.nombre)}" data-slug="${esc(p.slug)}">Me interesa</a></div></article>`}).join('');
+    return `<article class="promo"><button class="pimg" data-i="${DATA.indexOf(p)}" aria-label="Ver ficha de ${esc(p.nombre)}">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:''}<span class="badge">Promoción</span></button><div class="pbody"><h3>${esc(p.nombre)}</h3>${note}${sp?`<ul class="specs-mini">${sp}</ul>`:''}<button type="button" class="btn btn-primary" data-promo-add="${esc(p.slug)}">${ic('bag')}Añadir al pedido</button></div></article>`}).join('');
   $promos.addEventListener('click',e=>{
-    const a=e.target.closest('[data-ask]');if(a){$('#f-msg').value=`Me interesa la promoción: ${a.dataset.ask}`;ev('promo',a.dataset.slug);return}
+    const a=e.target.closest('[data-promo-add]');if(a){agregar(a.dataset.promoAdd,1);ev('promo',a.dataset.promoAdd);return}
     const b=e.target.closest('.pimg');if(b)openModal(DATA[+b.dataset.i]);
   });
   const prev=$('#promo-prev'),next=$('#promo-next');
@@ -462,7 +594,8 @@ function card(p,i){
   const k=(p.tags||[])[0];
   const li=(id,lab,v)=>v?`<li title="${lab}">${ic(id)}<span class="sr">${lab}: </span>${esc(v)}</li>`:'';
   const sp=li('weight','Peso',peso(p.peso))+li('box','Unidades por caja',uds(p.unidades))+li('snow','Descongelar',desc(p.descongelar))+li('temp','Temperatura',temp(p.temperatura));
-  return `<button class="product" style="--i:${i}" data-i="${DATA.indexOf(p)}"><div class="pimg">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:''}</div><div class="pbody">${k?`<span class="tag">${FAM[k]}</span>`:''}<h3>${esc(p.nombre)}</h3>${sp?`<ul class="specs-mini">${sp}</ul>`:''}</div></button>`;
+  const n=cantidad(p.slug);
+  return `<div class="pcell" style="--i:${i}"><button class="product" data-i="${DATA.indexOf(p)}"><div class="pimg">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:''}</div><div class="pbody">${k?`<span class="tag">${FAM[k]}</span>`:''}<h3>${esc(p.nombre)}</h3>${sp?`<ul class="specs-mini">${sp}</ul>`:''}</div></button><button class="add-mini${n?' in':''}" data-add="${esc(p.slug)}" aria-label="Añadir ${esc(p.nombre)} al pedido">${n?`<b>${n}</b>`:ic('plus')}</button></div>`;
 }
 function filter(){const nq=norm(q);list=DATA.filter(p=>(!sector||p.cats.includes(sector))&&(!tag||p.tags.includes(tag))&&(!nq||norm(p.nombre+' '+p.desc).includes(nq)))}
 function render(append){
@@ -495,12 +628,17 @@ function openModal(p){
   $('#m-specs').innerHTML=sp.map(x=>`<div class="spec">${ic(x[0])}<div><small>${x[1]}</small><b>${esc(x[2])}</b></div></div>`).join('');
   $('#m-specs').hidden=!sp.length;
   $('#m-ask').onclick=()=>{closeModal();$('#f-msg').value=`Me interesa: ${p.nombre}`};
+  const ya=cantidad(p.slug);$('#m-qty').value=ya||1;
+  $('#m-add').innerHTML=ic('bag')+(ya?'Actualizar pedido':'Añadir al pedido');
+  $('#m-hint').textContent=(uds(p.unidades)?`Cantidad en cajas · ${uds(p.unidades)} uds. por caja`:'Cantidad en cajas')+(ya?` · ya tienes ${ya} en tu pedido`:'');
+  $('#m-add').onclick=()=>{const c=Math.max(1,Math.min(999,parseInt($('#m-qty').value,10)||1));fijar(p.slug,c,true);closeModal()};
   modal.classList.add('open');document.body.classList.add('lock');
   setTimeout(()=>modal.querySelector('.close').focus(),50);
   ev('producto',p.slug);
 }
 function closeModal(){modal.classList.remove('open');document.body.classList.remove('lock');if(lastFocus)lastFocus.focus({preventScroll:true})}
-$p.addEventListener('click',e=>{const b=e.target.closest('.product');if(b)openModal(DATA[+b.dataset.i])});
+$p.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){agregar(a.dataset.add,1);return}const b=e.target.closest('.product');if(b)openModal(DATA[+b.dataset.i])});
+$('#modal .qty').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const i=$('#m-qty');i.value=Math.max(1,Math.min(999,(parseInt(i.value,10)||1)+(+b.dataset.q)))});
 modal.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeModal()});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(modal.classList.contains('open'))closeModal();if(mm.classList.contains('open'))setMenu(false)}});
 

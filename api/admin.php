@@ -57,6 +57,7 @@ case 'resumen':
         'visibles' => count(array_filter(productos(), fn($p) => $p['visible'] ?? true)),
         'promos' => count(ajustes()['promos'] ?? []),
         'solicitudes_nuevas' => count(array_filter($sol, fn($s) => empty($s['leida']))),
+        'pedidos_pendientes' => count(array_filter($sol, fn($s) => ($s['tipo'] ?? '') === 'pedido' && in_array($s['estado'] ?? 'nuevo', ['nuevo', 'preparando'], true))),
         'ultimas' => array_slice($sol, 0, 6),
     ]);
 
@@ -147,6 +148,12 @@ case 'solicitud_leida':
     actualizar('solicitudes', function (&$l) use ($id, $v) { foreach ($l as &$s) if ($s['id'] === $id || $id === '*') $s['leida'] = $v; });
     responder(['ok' => true]);
 
+case 'solicitud_estado':
+    $in = entrada(); $id = texto($in['id'] ?? '', 20); $e = texto($in['estado'] ?? '', 20);
+    if (!in_array($e, ['nuevo', 'preparando', 'entregado', 'cancelado'], true)) error_api('Estado no válido.');
+    actualizar('solicitudes', function (&$l) use ($id, $e) { foreach ($l as &$s) if ($s['id'] === $id && ($s['tipo'] ?? '') === 'pedido') { $s['estado'] = $e; $s['leida'] = true; } });
+    responder(['ok' => true]);
+
 case 'solicitud_borrar':
     $id = texto(entrada()['id'] ?? '', 20);
     actualizar('solicitudes', function (&$l) use ($id) { $l = array_values(array_filter($l, fn($s) => $s['id'] !== $id)); });
@@ -158,9 +165,10 @@ case 'solicitudes_csv':
     header('Content-Disposition: attachment; filename="solicitudes-congedul-' . date('Y-m-d') . '.csv"');
     $out = fopen('php://output', 'w');
     fwrite($out, "\xEF\xBB\xBF");
-    fputcsv($out, ['Fecha', 'Tipo', 'Nombre', 'Apellidos', 'Email', 'Teléfono', 'Ciudad', 'Negocio', 'Catálogo', 'Comentarios', 'Leída'], ';');
+    fputcsv($out, ['Fecha', 'Tipo', 'Nº pedido', 'Estado', 'Nombre', 'Apellidos', 'Empresa', 'Email', 'Teléfono', 'Dirección', 'Ciudad', 'Negocio', 'Catálogo', 'Productos (cajas)', 'Total cajas', 'Comentarios', 'Leída'], ';');
     foreach ($l as $s) {
-        $fila = [$s['fecha'], $s['tipo'], $s['nombre'], $s['apellidos'], $s['email'], $s['telefono'], $s['ciudad'], $s['sector'], $s['catalogo'], $s['comentarios'], $s['leida'] ? 'Sí' : 'No'];
+        $prod = implode(' | ', array_map(fn($p) => $p['cantidad'] . ' x ' . $p['nombre'], $s['productos'] ?? []));
+        $fila = [$s['fecha'], $s['tipo'], $s['numero'] ?? '', $s['estado'] ?? '', $s['nombre'], $s['apellidos'] ?? '', $s['empresa'] ?? '', $s['email'], $s['telefono'], $s['direccion'] ?? '', $s['ciudad'] ?? '', $s['sector'] ?? '', $s['catalogo'] ?? '', $prod, $s['total_cajas'] ?? '', $s['comentarios'] ?? '', $s['leida'] ? 'Sí' : 'No'];
         $fila = array_map(fn($v) => preg_match('/^[=+\-@]/', (string)$v) ? "'" . $v : $v, $fila);
         fputcsv($out, $fila, ';');
     }

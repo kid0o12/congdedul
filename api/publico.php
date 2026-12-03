@@ -71,6 +71,67 @@ if ($accion === 'contacto' || $accion === 'catalogo') {
     responder(['ok' => true, 'url' => $url]);
 }
 
+if ($accion === 'pedido') {
+    limitar('pedido', 6, 600);
+    $nombre = texto($in['nombre'] ?? '', 80);
+    $email  = texto($in['email'] ?? '', 120);
+    $tel    = texto($in['telefono'] ?? '', 30);
+    if ($nombre === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || !preg_match('/^[0-9 +().-]{6,30}$/', $tel)) {
+        error_api('Revisa nombre, email y teléfono.');
+    }
+    if (empty($in['legal'])) error_api('Debes aceptar el aviso legal.');
+
+    $visibles = [];
+    foreach (productos() as $p) if ($p['visible'] ?? true) $visibles[$p['slug']] = $p;
+    $lineas = [];
+    foreach ((array)($in['items'] ?? []) as $it) {
+        if (!is_array($it)) continue;
+        $s = texto($it['slug'] ?? '', 120);
+        $c = (int)($it['cantidad'] ?? 0);
+        if (!isset($visibles[$s]) || $c < 1) continue;
+        $c = min($c, 999);
+        if (isset($lineas[$s])) { $lineas[$s]['cantidad'] = min(999, $lineas[$s]['cantidad'] + $c); continue; }
+        $lineas[$s] = ['slug' => $s, 'nombre' => $visibles[$s]['nombre'], 'img' => $visibles[$s]['img'] ?? '', 'unidades' => $visibles[$s]['unidades'] ?? '', 'cantidad' => $c];
+        if (count($lineas) >= 100) break;
+    }
+    if (!$lineas) error_api('El pedido está vacío.');
+    $lineas = array_values($lineas);
+
+    $sol = [
+        'id' => bin2hex(random_bytes(6)),
+        'numero' => 'P-' . date('ymd') . '-' . strtoupper(bin2hex(random_bytes(2))),
+        'tipo' => 'pedido',
+        'estado' => 'nuevo',
+        'fecha' => date('c'),
+        'leida' => false,
+        'nombre' => $nombre,
+        'apellidos' => '',
+        'empresa' => texto($in['empresa'] ?? '', 120),
+        'email' => $email,
+        'telefono' => $tel,
+        'direccion' => texto($in['direccion'] ?? '', 200),
+        'ciudad' => texto($in['ciudad'] ?? '', 80),
+        'sector' => texto($in['sector'] ?? '', 80),
+        'comentarios' => texto($in['comentarios'] ?? '', 2000),
+        'catalogo' => '',
+        'productos' => $lineas,
+        'total_cajas' => array_sum(array_column($lineas, 'cantidad')),
+    ];
+
+    actualizar('solicitudes', function (&$d) use ($sol) { array_unshift($d, $sol); if (count($d) > 5000) $d = array_slice($d, 0, 5000); });
+    actualizar('stats', function (&$s) use ($lineas) {
+        $dia = date('Y-m-d');
+        $s['dias'][$dia]['pedidos'] = ($s['dias'][$dia]['pedidos'] ?? 0) + 1;
+        foreach ($lineas as $l) $s['pedidos_productos'][$l['slug']] = ($s['pedidos_productos'][$l['slug']] ?? 0) + $l['cantidad'];
+    });
+    $detalle = implode("\n", array_map(fn($l) => "- {$l['cantidad']} x {$l['nombre']}", $lineas));
+    avisar(
+        "Nuevo pedido {$sol['numero']} en la web",
+        "Pedido: {$sol['numero']}\nNombre: {$sol['nombre']}\nEmpresa: {$sol['empresa']}\nEmail: {$sol['email']}\nTeléfono: {$sol['telefono']}\nDirección: {$sol['direccion']}\nCiudad: {$sol['ciudad']}\n\nProductos (cajas):\n$detalle\n\nTotal: {$sol['total_cajas']} cajas\n\n{$sol['comentarios']}"
+    );
+    responder(['ok' => true, 'numero' => $sol['numero']]);
+}
+
 if ($accion === 'evento') {
     $tipo  = texto($in['tipo'] ?? '', 20);
     $valor = texto($in['valor'] ?? '', 120);

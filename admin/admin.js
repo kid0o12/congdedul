@@ -125,12 +125,12 @@ async function vResumen() {
   const prev = diasAtras(periodo, new Date(Date.now() - periodo * 864e5));
   const k = [
     ['eye', 'Visitas', 'visitas'], ['users', 'Visitantes únicos', 'unicos'],
-    ['inbox', 'Solicitudes de contacto', 'contactos'], ['dl', 'Catálogos descargados', 'catalogos'],
+    ['bag', 'Pedidos recibidos', 'pedidos'], ['inbox', 'Solicitudes de contacto', 'contactos'],
   ];
   const movil = suma(s, dias, 'movil'), escr = suma(s, dias, 'escritorio'), totDisp = movil + escr;
   const top = (obj, n) => Object.entries(obj || {}).sort((a, b) => b[1] - a[1]).slice(0, n);
   const prodBySlug = Object.fromEntries((estado.productos.length ? estado.productos : (await api('productos')).productos).map(p => [p.slug, p]));
-  const topProd = top(s.productos, 7), topBus = top(s.busquedas, 8), topOri = top(s.origen, 6), topFam = top(s.familias, 6);
+  const topProd = top(s.productos, 7), topBus = top(s.busquedas, 8), topOri = top(s.origen, 6), topFam = top(s.familias, 6), topPed = top(s.pedidos_productos, 7);
 
   $('#main').innerHTML = `<div class="view">
     <div class="top"><div><h1>Resumen</h1><p>Cómo va la web en los últimos ${periodo} días</p></div>
@@ -150,26 +150,29 @@ async function vResumen() {
     </div>
 
     <div class="grid g-2" style="margin-top:18px">
+      <div class="card"><h2>Productos más pedidos</h2><p class="sub">Cajas pedidas por los clientes desde la web</p>${rank(topPed.map(([sl, v]) => ({ nombre: prodBySlug[sl]?.nombre || sl, img: img(prodBySlug[sl]), v })), true)}</div>
       <div class="card"><h2>Productos más vistos</h2><p class="sub">Fichas abiertas desde el catálogo</p>${rank(topProd.map(([sl, v]) => ({ nombre: prodBySlug[sl]?.nombre || sl, img: img(prodBySlug[sl]), v })), true)}</div>
-      <div class="card"><h2>Horas con más visitas</h2><p class="sub">Todas las visitas registradas, por hora del día</p><div class="chart" id="ch-horas"></div></div>
     </div>
 
     <div class="grid g-2" style="margin-top:18px">
+      <div class="card"><h2>Horas con más visitas</h2><p class="sub">Todas las visitas registradas, por hora del día</p><div class="chart" id="ch-horas"></div></div>
       <div class="card"><h2>Lo que más buscan</h2><p class="sub">Términos escritos en el buscador</p>${topBus.length ? `<div style="display:flex;flex-wrap:wrap;gap:8px">${topBus.map(([t, v]) => `<span class="pill" style="font-size:13px;padding:6px 12px">${esc(t)} <b style="color:var(--navy)">${v}</b></span>`).join('')}</div>` : `<div class="empty">${ic('search')}Aún no hay búsquedas</div>`}
         <h2 style="margin-top:22px">Familias más pulsadas</h2><p class="sub">Interés por tipo de producto</p>${rank(topFam.map(([t, v]) => ({ nombre: FAM[t] || t, v })), false)}</div>
-      <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><div><h2>Últimas solicitudes</h2><p class="sub">Contactos y descargas de catálogo</p></div><a href="#solicitudes" class="btn btn-line btn-sm">Ver todas</a></div>
-        <div class="mini-list">${j.ultimas.length ? j.ultimas.map(r => reqHtml(r, true)).join('') : `<div class="empty">${ic('inbox')}Todavía no hay solicitudes</div>`}</div></div>
     </div>
+
+    <div class="card" style="margin-top:18px"><div style="display:flex;justify-content:space-between;align-items:center"><div><h2>Últimos pedidos y solicitudes</h2><p class="sub">Pedidos, contactos y descargas de catálogo</p></div><a href="#solicitudes" class="btn btn-line btn-sm">Ver todos</a></div>
+      <div class="mini-list">${j.ultimas.length ? j.ultimas.map(r => reqHtml(r, true)).join('') : `<div class="empty">${ic('inbox')}Todavía no hay solicitudes</div>`}</div></div>
 
     <div class="grid g-4" style="margin-top:18px">
       <div class="card kpi"><div class="ico">${ic('box')}</div><div class="lab">Productos en catálogo</div><div class="num">${fmt(j.total_productos)}</div><span class="delta eq">${fmt(j.visibles)} visibles en la web</span></div>
       <div class="card kpi"><div class="ico">${ic('tag')}</div><div class="lab">Promociones activas</div><div class="num">${fmt(j.promos)}</div><a href="#promociones" class="delta eq" style="color:var(--blue)">Cambiar promociones →</a></div>
-      <div class="card kpi"><div class="ico">${ic('inbox')}</div><div class="lab">Solicitudes sin leer</div><div class="num">${fmt(j.solicitudes_nuevas)}</div><a href="#solicitudes" class="delta eq" style="color:var(--blue)">Ver solicitudes →</a></div>
-      <div class="card kpi"><div class="ico">${ic('tag')}</div><div class="lab">Clics en promociones</div><div class="num">${fmt(Object.values(s.promos || {}).reduce((a, b) => a + b, 0))}</div><span class="delta eq">Botón «Me interesa»</span></div>
+      <div class="card kpi"><div class="ico">${ic('bag')}</div><div class="lab">Pedidos por atender</div><div class="num">${fmt(j.pedidos_pendientes || 0)}</div><a href="#solicitudes" class="delta eq" style="color:var(--blue)" data-ir-pedidos>Ver pedidos →</a></div>
+      <div class="card kpi"><div class="ico">${ic('dl')}</div><div class="lab">Catálogos descargados</div><div class="num">${fmt(suma(s, dias, 'catalogos'))}</div><span class="delta eq">En los últimos ${periodo} días</span></div>
     </div>
   </div>`;
 
   $$('.kpi .num[data-n]').forEach(contar);
+  $('[data-ir-pedidos]').addEventListener('click', () => { fSol = 'pedido'; });
   $('#periodo').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) { periodo = +b.dataset.p; vResumen(); } });
   $('#q-add').addEventListener('click', () => setTimeout(() => abrirEditor(null), 400));
   lineChart($('#ch-visitas'), dias.map(d => ({ x: d, y: (s.dias || {})[d]?.visitas || 0 })));
@@ -425,28 +428,34 @@ async function vPromociones() {
 }
 
 let fSol = 'todas';
+const ESTADOS = { nuevo: 'Nuevo', preparando: 'En preparación', entregado: 'Entregado', cancelado: 'Cancelado' };
 function reqHtml(r, mini) {
   const f = new Date(r.fecha).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-  const ini = (r.nombre || '?').trim().charAt(0).toUpperCase();
-  return `<div class="req ${r.leida ? '' : 'nueva'}" data-id="${esc(r.id)}"><span class="av">${esc(ini)}</span>
-    <div style="min-width:0"><h3>${esc(r.nombre)} ${esc(r.apellidos || '')} ${r.leida ? '' : '<span class="pill orange">Nueva</span>'} <span class="pill ${r.tipo === 'catalogo' ? '' : 'gray'}">${r.tipo === 'catalogo' ? 'Catálogo' : 'Contacto'}</span></h3>
-      <div class="meta"><span>${f}</span><a href="mailto:${esc(r.email)}">${esc(r.email)}</a><a href="tel:${esc(r.telefono)}">${esc(r.telefono)}</a>${r.ciudad ? `<span>${esc(r.ciudad)}</span>` : ''}${r.sector ? `<span>${esc(r.sector)}</span>` : ''}${r.catalogo ? `<span>${esc(r.catalogo)}</span>` : ''}</div>
+  const ped = r.tipo === 'pedido';
+  const ini = ped ? '' : (r.nombre || '?').trim().charAt(0).toUpperCase();
+  const tipo = ped ? `<span class="pill blue">Pedido ${esc(r.numero || '')}</span>` : `<span class="pill ${r.tipo === 'catalogo' ? '' : 'gray'}">${r.tipo === 'catalogo' ? 'Catálogo' : 'Contacto'}</span>`;
+  const est = ped ? (mini ? `<span class="est est-${esc(r.estado || 'nuevo')}">${ESTADOS[r.estado] || 'Nuevo'}</span>` : `<label class="est-sel est-${esc(r.estado || 'nuevo')}"><span class="sr">Estado del pedido</span><select data-estado>${Object.entries(ESTADOS).map(([k, v]) => `<option value="${k}" ${(r.estado || 'nuevo') === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>`) : '';
+  const lineas = ped && !mini ? `<div class="order"><div class="order-h"><span>Producto</span><span>Cajas</span></div>${(r.productos || []).map(p => `<div class="order-l">${p.img ? `<img src="${esc(img(p))}" alt="">` : '<span class="noimg"></span>'}<div><b>${esc(p.nombre)}</b>${p.unidades ? `<small>${esc(String(p.unidades).replace(/\.000$/, ''))} uds. por caja</small>` : ''}</div><span class="q">${fmt(p.cantidad)}</span></div>`).join('')}<div class="order-t"><span>${(r.productos || []).length} productos</span><span>Total: <b>${fmt(r.total_cajas)} cajas</b></span></div></div>` : '';
+  return `<div class="req ${r.leida ? '' : 'nueva'} ${ped ? 'es-pedido' : ''}" data-id="${esc(r.id)}"><span class="av">${ped ? ic('bag') : esc(ini)}</span>
+    <div style="min-width:0"><h3>${esc(r.empresa || r.nombre)} ${r.empresa ? `<small class="who">· ${esc(r.nombre)}</small>` : esc(r.apellidos || '')} ${r.leida ? '' : '<span class="pill orange">Nueva</span>'} ${tipo} ${est}</h3>
+      <div class="meta"><span>${f}</span>${ped && mini ? `<span><b>${fmt(r.total_cajas)} cajas</b> · ${(r.productos || []).length} productos</span>` : ''}<a href="mailto:${esc(r.email)}">${esc(r.email)}</a><a href="tel:${esc(r.telefono)}">${esc(r.telefono)}</a>${r.direccion ? `<span>${esc(r.direccion)}</span>` : ''}${r.ciudad ? `<span>${esc(r.ciudad)}</span>` : ''}${r.sector ? `<span>${esc(r.sector)}</span>` : ''}${r.catalogo ? `<span>${esc(r.catalogo)}</span>` : ''}</div>
+      ${lineas}
       ${!mini && r.comentarios ? `<div class="msg">${esc(r.comentarios)}</div>` : ''}</div>
-    ${mini ? '' : `<div class="acts"><a class="icon-btn" href="mailto:${esc(r.email)}" aria-label="Responder por email">${ic('mail')}</a><a class="icon-btn" href="tel:${esc(r.telefono)}" aria-label="Llamar">${ic('phone')}</a><button class="icon-btn" data-leida aria-label="${r.leida ? 'Marcar como no leída' : 'Marcar como leída'}" title="${r.leida ? 'Marcar como no leída' : 'Marcar como leída'}">${ic(r.leida ? 'eye' : 'check')}</button><button class="icon-btn danger" data-del aria-label="Eliminar">${ic('trash')}</button></div>`}</div>`;
+    ${mini ? '' : `<div class="acts">${ped ? `<button class="icon-btn" data-print aria-label="Imprimir pedido" title="Imprimir pedido">${ic('print')}</button>` : ''}<a class="icon-btn" href="mailto:${esc(r.email)}" aria-label="Responder por email">${ic('mail')}</a><a class="icon-btn" href="tel:${esc(r.telefono)}" aria-label="Llamar">${ic('phone')}</a><button class="icon-btn" data-leida aria-label="${r.leida ? 'Marcar como no leída' : 'Marcar como leída'}" title="${r.leida ? 'Marcar como no leída' : 'Marcar como leída'}">${ic(r.leida ? 'eye' : 'check')}</button><button class="icon-btn danger" data-del aria-label="Eliminar">${ic('trash')}</button></div>`}</div>`;
 }
 async function vSolicitudes() {
   const j = await api('solicitudes');
   estado.solicitudes = j.solicitudes;
   const nuevas = estado.solicitudes.filter(s => !s.leida).length;
   $('#main').innerHTML = `<div class="view">
-    <div class="top"><div><h1>Solicitudes</h1><p>Personas que han escrito o descargado un catálogo · ${nuevas} sin leer</p></div>
+    <div class="top"><div><h1>Pedidos y solicitudes</h1><p>Pedidos de clientes, mensajes y descargas de catálogo · ${nuevas} sin leer</p></div>
       <div class="actions"><button class="btn btn-line" id="s-all">${ic('check')}Marcar todas como leídas</button><a class="btn btn-line" id="s-csv" href="${DEMO ? '#' : API + '?accion=solicitudes_csv'}">${ic('dl')}Exportar a Excel (CSV)</a></div></div>
-    <div class="toolbar"><div class="seg" id="s-f">${[['todas', 'Todas'], ['nuevas', 'Sin leer'], ['contacto', 'Contacto'], ['catalogo', 'Catálogos']].map(([k, v]) => `<button data-f="${k}" class="${fSol === k ? 'on' : ''}">${v}</button>`).join('')}</div>
+    <div class="toolbar"><div class="seg" id="s-f">${[['todas', 'Todas'], ['pedido', 'Pedidos'], ['nuevas', 'Sin leer'], ['contacto', 'Contacto'], ['catalogo', 'Catálogos']].map(([k, v]) => `<button data-f="${k}" class="${fSol === k ? 'on' : ''}">${v}</button>`).join('')}</div>
       <label class="search"><span class="sr">Buscar</span>${ic('search')}<input class="input" id="s-q" placeholder="Buscar por nombre, email, ciudad…"></label></div>
     <div id="s-list"></div></div>`;
   const pintar = () => {
     const nq = norm($('#s-q').value);
-    const l = estado.solicitudes.filter(s => (fSol === 'todas' || (fSol === 'nuevas' ? !s.leida : s.tipo === fSol)) && (!nq || norm([s.nombre, s.apellidos, s.email, s.ciudad, s.telefono, s.comentarios].join(' ')).includes(nq)));
+    const l = estado.solicitudes.filter(s => (fSol === 'todas' || (fSol === 'nuevas' ? !s.leida : s.tipo === fSol)) && (!nq || norm([s.nombre, s.apellidos, s.empresa, s.numero, s.email, s.ciudad, s.telefono, s.comentarios, ...(s.productos || []).map(p => p.nombre)].join(' ')).includes(nq)));
     $('#s-list').innerHTML = l.length ? l.map(r => reqHtml(r)).join('') : `<div class="card empty">${ic('inbox')}No hay solicitudes aquí</div>`;
   };
   pintar();
@@ -457,6 +466,7 @@ async function vSolicitudes() {
   $('#s-list').addEventListener('click', async e => {
     const it = e.target.closest('.req'); if (!it) return;
     const r = estado.solicitudes.find(s => s.id === it.dataset.id);
+    if (e.target.closest('[data-print]')) { imprimirPedido(r); return; }
     if (e.target.closest('[data-leida]')) {
       const nueva = !r.leida;
       try { await api('solicitud_leida', { metodo: 'POST', datos: { id: r.id, leida: nueva } }); r.leida = nueva; pintar(); actualizarBadge(); toast(nueva ? 'Marcada como leída' : 'Marcada como no leída'); } catch (x) { toast(x.message, true); }
@@ -465,6 +475,26 @@ async function vSolicitudes() {
       try { await api('solicitud_borrar', { metodo: 'POST', datos: { id: r.id } }); estado.solicitudes = estado.solicitudes.filter(s => s.id !== r.id); pintar(); actualizarBadge(); toast('Solicitud eliminada'); } catch (x) { toast(x.message, true); }
     }
   });
+  $('#s-list').addEventListener('change', async e => {
+    const sel = e.target.closest('[data-estado]'); if (!sel) return;
+    const r = estado.solicitudes.find(s => s.id === sel.closest('.req').dataset.id);
+    const antes = r.estado || 'nuevo';
+    try { await api('solicitud_estado', { metodo: 'POST', datos: { id: r.id, estado: sel.value } }); r.estado = sel.value; r.leida = true; pintar(); actualizarBadge(); toast('Pedido ' + (r.numero || '') + ': ' + ESTADOS[sel.value]); }
+    catch (x) { sel.value = antes; toast(x.message, true); }
+  });
+}
+
+function imprimirPedido(r) {
+  const w = window.open('', '_blank', 'width=820,height=900');
+  if (!w) { toast('Permite las ventanas emergentes para imprimir', true); return; }
+  const f = new Date(r.fecha).toLocaleString('es-ES', { dateStyle: 'long', timeStyle: 'short' });
+  w.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Pedido ${esc(r.numero)}</title><style>body{font-family:system-ui,sans-serif;color:#1a1f33;padding:32px;max-width:760px;margin:auto}h1{font-size:24px;margin:0}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0b1538;padding-bottom:14px;margin-bottom:18px}.top img{height:56px}dl{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;margin:0 0 22px}dt{color:#5b6380}dd{margin:0;font-weight:600}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #dde3f2}th:last-child,td:last-child{text-align:right;width:90px}tfoot td{font-weight:800;border-bottom:0}.c{margin-top:20px;padding:12px;background:#f5f8ff;border-radius:8px}</style></head><body>
+    <div class="top"><div><h1>Pedido ${esc(r.numero)}</h1><div>${esc(f)}</div></div><img src="${location.origin}${location.pathname.replace(/admin\/.*$/, '')}img/logo.png" alt="Congedul"></div>
+    <dl><dt>Cliente</dt><dd>${esc(r.empresa || '-')}</dd><dt>Contacto</dt><dd>${esc(r.nombre)}</dd><dt>Teléfono</dt><dd>${esc(r.telefono)}</dd><dt>Email</dt><dd>${esc(r.email)}</dd><dt>Dirección</dt><dd>${esc([r.direccion, r.ciudad].filter(Boolean).join(', ') || '-')}</dd><dt>Estado</dt><dd>${ESTADOS[r.estado] || 'Nuevo'}</dd></dl>
+    <table><thead><tr><th>Producto</th><th>Cajas</th></tr></thead><tbody>${(r.productos || []).map(p => `<tr><td>${esc(p.nombre)}</td><td>${fmt(p.cantidad)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td>${fmt(r.total_cajas)}</td></tr></tfoot></table>
+    ${r.comentarios ? `<div class="c"><b>Comentarios:</b> ${esc(r.comentarios)}</div>` : ''}
+    <script>window.onload=()=>window.print()<\/script></body></html>`);
+  w.document.close();
 }
 
 async function vCatalogos() {
@@ -530,15 +560,17 @@ function prepararDemo() {
     const fin = [0, 6].includes(d.getDay());
     const v = Math.round((fin ? 25 : 60) + rnd() * 40 + (120 - i) * .25);
     const mv = Math.round(v * (.55 + rnd() * .15));
-    dias[d.toISOString().slice(0, 10)] = { visitas: v, unicos: Math.round(v * .7), movil: mv, escritorio: v - mv, contactos: rnd() > .6 ? 1 + (rnd() * 2 | 0) : 0, catalogos: rnd() > .5 ? 1 + (rnd() * 3 | 0) : 0 };
+    dias[d.toISOString().slice(0, 10)] = { visitas: v, unicos: Math.round(v * .7), movil: mv, escritorio: v - mv, contactos: rnd() > .6 ? 1 + (rnd() * 2 | 0) : 0, catalogos: rnd() > .5 ? 1 + (rnd() * 3 | 0) : 0, pedidos: fin ? 0 : (rnd() * 4 | 0) };
   }
   const horas = {}; for (let h = 0; h < 24; h++) horas[h] = Math.round(Math.max(0, 140 * Math.exp(-Math.pow(h - 9.5, 2) / 6) + 70 * Math.exp(-Math.pow(h - 17, 2) / 5) + rnd() * 10));
   const productos = {}; prods.slice(0, 30).forEach(p => productos[p.slug] = Math.round(rnd() * 120));
+  const pedidos_productos = {}; prods.slice(5, 25).forEach(p => pedidos_productos[p.slug] = Math.round(rnd() * 60));
   demoDatos = {
     productos: prods,
     promos: ['napolitana-jamon-y-queso-loncha-150gr-40-ud', 'croissant-choco-negro', 'pizza-familiar-jamon-y-queso-bbqatun4quesos', 'tarta-cookie-cream', 'pizza-redonda-bacon-champinon-y-queso', 'tartita-mini-queso-cremosa'],
-    stats: { dias, horas, productos, busquedas: { croissant: 54, pizza: 41, 'pan de pueblo': 22, roscon: 19, empanadilla: 15, tarta: 12, napolitana: 9 }, origen: { Directo: 820, 'google.com': 640, 'facebook.com': 120, 'instagram.com': 75 }, familias: { bolleria: 160, panaderia: 140, pizzas: 90, pasteleria: 70, temporada: 40 }, promos: { 'croissant-choco-negro': 23, 'tarta-cookie-cream': 11 } },
+    stats: { dias, horas, productos, pedidos_productos, busquedas: { croissant: 54, pizza: 41, 'pan de pueblo': 22, roscon: 19, empanadilla: 15, tarta: 12, napolitana: 9 }, origen: { Directo: 820, 'google.com': 640, 'facebook.com': 120, 'instagram.com': 75 }, familias: { bolleria: 160, panaderia: 140, pizzas: 90, pasteleria: 70, temporada: 40 }, promos: { 'croissant-choco-negro': 23, 'tarta-cookie-cream': 11 } },
     solicitudes: [
+      { id: 'd0', numero: 'P-261203-4F2A', tipo: 'pedido', estado: 'nuevo', fecha: new Date(Date.now() - 20 * 6e4).toISOString(), leida: false, nombre: 'Marta López', apellidos: '', empresa: 'Panadería La Espiga', email: 'pedidos@ejemplo.com', telefono: '600 000 004', direccion: 'Calle Mayor 12', ciudad: 'Fuenlabrada', sector: 'Panadería / Punto caliente', comentarios: 'Entrega preferible por la mañana antes de las 9.', catalogo: '', productos: prods.slice(0, 4).map((p, i) => ({ slug: p.slug, nombre: p.nombre, img: p.img, unidades: p.unidades, cantidad: [3, 2, 5, 1][i] })), total_cajas: 11 },
       { id: 'd1', tipo: 'contacto', fecha: new Date(Date.now() - 36e5).toISOString(), leida: false, nombre: 'Laura', apellidos: 'Martín', email: 'laura@ejemplo.com', telefono: '600 000 001', ciudad: 'Getafe', sector: 'Panadería / Punto caliente', comentarios: 'Me interesa: CROISSANT RELLENO CHOCO NEGRO. ¿Hacéis reparto en Getafe?', catalogo: '' },
       { id: 'd2', tipo: 'catalogo', fecha: new Date(Date.now() - 5 * 36e5).toISOString(), leida: false, nombre: 'Bar El Puerto', apellidos: '', email: 'bar@ejemplo.com', telefono: '600 000 002', ciudad: 'Leganés', sector: '', comentarios: '', catalogo: 'Bar, Cafetería y Restaurantes' },
       { id: 'd3', tipo: 'contacto', fecha: new Date(Date.now() - 30 * 36e5).toISOString(), leida: true, nombre: 'Hotel Sur', apellidos: '', email: 'compras@ejemplo.com', telefono: '600 000 003', ciudad: 'Fuenlabrada', sector: 'Hotel / Catering / Colectividades', comentarios: 'Queremos precios para desayunos de 200 personas.', catalogo: '' },
@@ -551,7 +583,8 @@ function demo(accion, datos, form) {
   switch (accion) {
     case 'login': case 'configurar': return ok({ csrf: 'demo' });
     case 'logout': return ok();
-    case 'resumen': return ok({ stats: d.stats, total_productos: d.productos.length, visibles: d.productos.filter(p => p.visible).length, promos: d.promos.length, solicitudes_nuevas: d.solicitudes.filter(s => !s.leida).length, ultimas: d.solicitudes.slice(0, 6) });
+    case 'resumen': return ok({ stats: d.stats, total_productos: d.productos.length, visibles: d.productos.filter(p => p.visible).length, promos: d.promos.length, solicitudes_nuevas: d.solicitudes.filter(s => !s.leida).length, pedidos_pendientes: d.solicitudes.filter(s => s.tipo === 'pedido' && ['nuevo', 'preparando'].includes(s.estado)).length, ultimas: d.solicitudes.slice(0, 6) });
+    case 'solicitud_estado': return ok();
     case 'productos': return ok({ productos: d.productos });
     case 'promos_actuales': return ok({ promos: d.promos });
     case 'promos': d.promos = datos.promos; return ok({ promos: d.promos });

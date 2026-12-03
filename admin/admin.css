@@ -269,3 +269,28 @@ textarea.input{resize:vertical;min-height:80px}
   .req{grid-template-columns:auto 1fr}
   .req .acts{grid-column:1/-1}
 }
+
+.pill.blue{background:var(--navy);color:#fff}
+.req.es-pedido .av{background:linear-gradient(135deg,var(--blue),var(--blue-2))}
+.req.es-pedido.nueva .av{background:linear-gradient(135deg,#e8590c,#f08c00)}
+.req .av svg.i{width:20px;height:20px}
+.req h3{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.req h3 .who{font-weight:600;color:var(--muted);font-size:13px}
+.est,.est-sel{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+.est-sel{padding:0;position:relative}
+.est-sel select{appearance:none;border:0;font:inherit;font-weight:700;font-size:12px;padding:5px 26px 5px 11px;border-radius:999px;cursor:pointer;background:transparent;color:inherit}
+.est-sel::after{content:"";position:absolute;right:10px;top:50%;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.est-nuevo{background:#fff1e6;color:#c2410c}
+.est-preparando{background:var(--ice);color:var(--blue)}
+.est-entregado{background:var(--ok-bg);color:var(--ok)}
+.est-cancelado{background:var(--ice-2);color:var(--soft);text-decoration:line-through}
+.est-sel.est-cancelado{text-decoration:none}
+.order{margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.order-h,.order-t{display:flex;justify-content:space-between;padding:8px 12px;font-size:12px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.05em;background:var(--ice-2)}
+.order-t{text-transform:none;letter-spacing:0;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+.order-t b{color:var(--navy);font-size:15px}
+.order-l{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:8px 12px;border-top:1px solid var(--line)}
+.order-l img,.order-l .noimg{width:40px;height:40px;border-radius:8px;object-fit:cover;background:var(--ice)}
+.order-l b{display:block;font-size:13px;text-transform:uppercase;line-height:1.3}
+.order-l small{color:var(--soft);font-size:12px}
+.order-l .q{min-width:44px;text-align:center;font-weight:800;font-size:16px;color:var(--navy);background:var(--ice);border-radius:8px;padding:4px 8px}
